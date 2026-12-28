@@ -1,0 +1,521 @@
+{
+  "name": "Dataset003_TopCoWROI",
+  "description": "TopCoW 2024 CoW binary vessel segmentation (MRA only, 13 classes merged) (ROI-cropped)",
+  "tensorImageSize": "4D",
+  "reference": "TopCoW 2024 MICCAI challenge (https://topcow24.grand-challenge.org/)",
+  "licence": "Open use, must provide source (see License.txt)",
+  "release": "1.0",
+  "labels": {
+    "background": 0,
+    "vessel": 1
+  },
+  "numTraining": 125,
+  "numTest": 0,
+  "training": [
+    {
+      "image": "./imagesTr/TOPCOW_001_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_001.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_002_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_002.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_003_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_003.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_004_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_004.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_005_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_005.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_006_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_006.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_007_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_007.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_008_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_008.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_009_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_009.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_010_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_010.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_011_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_011.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_012_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_012.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_013_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_013.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_014_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_014.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_015_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_015.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_016_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_016.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_017_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_017.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_018_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_018.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_019_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_019.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_020_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_020.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_021_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_021.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_022_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_022.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_023_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_023.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_024_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_024.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_025_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_025.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_026_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_026.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_027_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_027.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_028_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_028.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_029_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_029.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_030_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_030.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_031_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_031.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_032_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_032.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_033_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_033.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_034_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_034.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_035_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_035.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_036_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_036.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_037_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_037.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_038_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_038.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_039_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_039.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_040_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_040.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_041_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_041.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_042_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_042.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_043_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_043.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_044_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_044.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_045_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_045.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_046_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_046.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_047_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_047.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_048_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_048.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_049_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_049.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_050_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_050.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_051_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_051.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_052_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_052.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_053_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_053.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_054_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_054.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_055_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_055.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_056_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_056.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_057_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_057.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_058_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_058.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_059_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_059.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_060_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_060.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_061_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_061.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_062_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_062.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_063_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_063.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_064_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_064.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_065_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_065.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_066_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_066.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_067_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_067.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_068_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_068.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_069_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_069.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_070_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_070.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_071_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_071.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_072_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_072.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_073_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_073.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_074_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_074.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_075_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_075.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_076_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_076.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_077_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_077.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_078_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_078.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_079_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_079.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_080_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_080.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_081_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_081.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_082_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_082.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_083_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_083.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_084_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_084.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_085_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_085.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_086_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_086.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_087_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_087.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_088_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_088.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_089_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_089.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_090_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_090.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_131_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_131.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_132_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_132.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_133_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_133.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_134_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_134.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_135_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_135.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_136_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_136.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_137_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_137.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_138_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_138.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_139_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_139.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_140_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_140.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_141_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_141.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_142_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_142.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_143_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_143.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_144_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_144.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_145_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_145.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_146_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_146.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_147_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_147.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_148_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_148.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_149_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_149.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_150_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_150.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_151_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_151.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_152_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_152.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_153_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_153.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_154_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_154.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_155_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_155.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_156_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_156.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_157_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_157.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_158_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_158.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_159_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_159.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_160_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_160.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_161_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_161.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_162_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_162.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_163_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_163.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_164_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_164.nii.gz"
+    },
+    {
+      "image": "./imagesTr/TOPCOW_165_0000.nii.gz",
+      "label": "./labelsTr/TOPCOW_165.nii.gz"
+    }
+  ],
+  "test": [],
+  "channel_names": {
+    "0": "noNorm"
+  },
+  "file_ending": ".nii.gz"
+}
