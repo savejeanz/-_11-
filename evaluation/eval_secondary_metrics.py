@@ -17,8 +17,9 @@ from scipy import ndimage as ndi
 def load_bin(path):
     img = nib.load(str(path))
     arr = np.asanyarray(img.dataobj).squeeze() > 0
-    spacing_zyx = tuple(reversed(img.header.get_zooms()[:3]))
-    return arr, spacing_zyx
+    # nibabel 数组轴为 (x,y,z)，spacing 需与数组轴一致；不要按 zyx 反转
+    spacing_xyz = tuple(float(x) for x in img.header.get_zooms()[:3])
+    return arr, spacing_xyz
 
 
 def dice(pred, label):
@@ -40,7 +41,7 @@ def surface_voxels(mask):
     return mask & ~er
 
 
-def hd95(pred, label, spacing_zyx):
+def hd95(pred, label, spacing_xyz):
     """对称 HD95（mm）。任一方为空时返回 NaN（按惯例空-空=0，空-非空=inf）。"""
     sp, sl = surface_voxels(pred), surface_voxels(label)
     if sp.sum() == 0 and sl.sum() == 0:

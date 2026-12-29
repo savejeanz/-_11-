@@ -1,0 +1,16 @@
+# 预测与后处理产物（可由 run_repro.sh 重新生成，不入库）
+predictions/
+postproc_out*/
+*.log
+
+# 模型权重（见 weights/README.md 获取方式）
+weights/*.pth
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 临时文件
+*.tmp
+.DS_Store

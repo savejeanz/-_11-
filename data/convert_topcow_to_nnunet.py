@@ -31,7 +31,7 @@ def binarize_label(src, dst):
     img = sitk.ReadImage(src)
     arr = sitk.GetArrayFromImage(img)
     uniq = np.unique(arr)
-    unknown = [v for v in uniq if v not in (0,) and not (1 <= v <= 12 or v == 15)]
+    unknown = [v for v in uniq if v not in (0,) and not (1 <= v <= 13 or v == 15)]
     if unknown:
         raise ValueError(f"{os.path.basename(src)} 出现未知标签值: {unknown}")
     out = (arr > 0).astype(np.uint8)
