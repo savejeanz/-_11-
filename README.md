@@ -13,6 +13,69 @@
 数据：TopCoW 2024 MRA ROI 裁剪 125 例（fold0：100 训练 / 25 内部测试）+ 外部 Lausanne 20 例、IXI 20 例（共 65 例评测）。
 
 
+## 0. 获取代码与模型权重
+
+本项目的 A/B 两组预训练权重通过 GitHub Releases 的 Assets 提供（每份约 234 MiB）。推荐使用 Release 下载方式，无需安装 Git LFS；C/D 组由 A/B 预测通过后处理生成，无需额外权重。
+
+### 0.1 获取代码
+
+在 Bash（Linux/macOS 或 Windows Git Bash）中执行以下命令。跳过 LFS 自动下载，以免重复下载权重：
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch -b willis-repro https://github.com/savejeanz/clinical_practice_repo.git
+cd clinical_practice_repo
+```
+
+也可选择与代码版本对应的 [Release](https://github.com/savejeanz/clinical_practice_repo/releases)，下载其 Source code (zip) 并解压。确保下载的是最终交付版，而不是默认分支的旧版本。
+
+### 0.2 下载并放置 A/B 权重
+
+打开 [最新 Release](https://github.com/savejeanz/clinical_practice_repo/releases/latest)，确认其 Tag 对应最终交付代码版本，在 **Assets** 中分别下载以下两个文件（不要将 Source code 压缩包或 LFS 指针当作权重）：
+
+- `checkpoint_best_A_baseline.pth`
+- `checkpoint_best_B_warmup09.pth`
+
+将下载的实际权重文件分别放到以下位置，若已有同名 LFS 指针文件则用实际 `.pth` 文件覆盖；原有配套 JSON 文件保持不变：
+
+```text
+weights/
+└── Dataset003_TopCoWROI/
+    ├── nnUNetTrainer__nnUNetPlans__3d_fullres/
+    │   └── fold_0/
+    │       └── checkpoint_best_A_baseline.pth
+    └── nnUNetTrainerSoftClDiceWarmup09__nnUNetPlans__3d_fullres/
+        └── fold_0/
+            └── checkpoint_best_B_warmup09.pth
+```
+
+也可在仓库根目录通过命令行从最新 Release 直接下载：
+
+```bash
+A_DIR=weights/Dataset003_TopCoWROI/nnUNetTrainer__nnUNetPlans__3d_fullres/fold_0
+B_DIR=weights/Dataset003_TopCoWROI/nnUNetTrainerSoftClDiceWarmup09__nnUNetPlans__3d_fullres/fold_0
+mkdir -p "$A_DIR" "$B_DIR"
+curl --fail --location --retry 3 "https://github.com/savejeanz/clinical_practice_repo/releases/latest/download/checkpoint_best_A_baseline.pth" -o "$A_DIR/checkpoint_best_A_baseline.pth"
+curl --fail --location --retry 3 "https://github.com/savejeanz/clinical_practice_repo/releases/latest/download/checkpoint_best_B_warmup09.pth" -o "$B_DIR/checkpoint_best_B_warmup09.pth"
+```
+
+### 0.3 权重完整性检查
+
+确认 A/B 文件分别为 245770630 字节、245876118 字节（约 234 MiB），而非仅百余字节的 LFS 指针文件。可使用以下命令检查 SHA-256（在仓库根目录执行）：
+
+```bash
+sha256sum weights/Dataset003_TopCoWROI/nnUNetTrainer__nnUNetPlans__3d_fullres/fold_0/checkpoint_best_A_baseline.pth
+sha256sum weights/Dataset003_TopCoWROI/nnUNetTrainerSoftClDiceWarmup09__nnUNetPlans__3d_fullres/fold_0/checkpoint_best_B_warmup09.pth
+```
+
+| 权重 | SHA-256 |
+|---|---|
+| A_基线 | `2c2e85ae9e4260c75c8c1727b66d6ef0eccfca7f43fe01a46c54df24aa0707ed` |
+| B_Warmup09 | `76cebd274a346e271067d70e6b2fe544d430bbfc1d5c84f40278eac10a07d923` |
+
+完成后，按第 1 节安装环境、第 2 节准备数据，并在仓库根目录将 `NNUNET_RESULTS` 和 `nnUNet_results` 配置为 `$PWD/weights`，即可执行推理。原始数据集仍需根据第 2 节单独下载。
+
+> 本分支同时保留 Git LFS 权重作为备用获取方式（已安装 Git LFS 时可执行 `git lfs pull`）。采用 Release 下载方式时无需再执行该命令。
+
 ## 目录结构
 
 ```text
