@@ -42,14 +42,14 @@ def surface_voxels(mask):
 
 
 def hd95(pred, label, spacing_xyz):
-    """对称 HD95（mm）。任一方为空时返回 NaN（按惯例空-空=0，空-非空=inf）。"""
+    """对称 HD95（mm）。按惯例空-空=0，空-非空=inf。"""
     sp, sl = surface_voxels(pred), surface_voxels(label)
     if sp.sum() == 0 and sl.sum() == 0:
         return 0.0
     if sp.sum() == 0 or sl.sum() == 0:
         return float('inf')
-    d_pl = ndi.distance_transform_edt(~sl, sampling=spacing_zyx)[sp]
-    d_lp = ndi.distance_transform_edt(~sp, sampling=spacing_zyx)[sl]
+    d_pl = ndi.distance_transform_edt(~sl, sampling=spacing_xyz)[sp]
+    d_lp = ndi.distance_transform_edt(~sp, sampling=spacing_xyz)[sl]
     return float(max(np.percentile(d_pl, 95), np.percentile(d_lp, 95)))
 
 
@@ -68,7 +68,7 @@ def main():
         lf = label_dir / pf.name
         if not lf.exists():
             print(f'[跳过] 缺少标签: {lf}'); continue
-        pi_arr, spacing_zyx = load_bin(pf)
+        pi_arr, spacing_xyz = load_bin(pf)
         la_arr, _ = load_bin(lf)
         pred = pi_arr
         label = la_arr
@@ -79,7 +79,7 @@ def main():
             'case': case,
             'dice': round(dice(pred, label), 6),
             'beta0_pred': np_, 'beta0_gt': nl_, 'beta0_err': b0,
-            'hd95_mm': round(hd95(pred, label, spacing_zyx), 4),
+            'hd95_mm': round(hd95(pred, label, spacing_xyz), 4),
         })
         r = rows[-1]
         print(f"[{case}] dice={r['dice']:.4f} beta0 {np_} vs {nl_} (err {b0:+d}) hd95={r['hd95_mm']:.2f}mm")
