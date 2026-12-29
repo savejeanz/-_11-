@@ -61,10 +61,13 @@ class DC_and_CE_and_SoftClDice_loss(nn.Module):
             # ignore 区域不参与拓扑项
             fg_target = fg_target * (target[:, 0:1] != self.ignore_label).float()
 
-        try:  # 以 code/vendor 为包路径时
-            from vendor.clDice.soft_cldice import soft_cldice
-        except ImportError:  # 与本文件同目录安装进 nnunetv2 时
-            from soft_cldice import soft_cldice
+        try:  # 与本文件同目录安装进 nnunetv2 时（README 3 文件平铺）
+            from .soft_cldice import soft_cldice
+        except ImportError:
+            try:  # 以 code/vendor 为包路径时
+                from vendor.clDice.soft_cldice import soft_cldice
+            except ImportError:
+                from soft_cldice import soft_cldice
         cl_loss = soft_cldice(probs_fg, fg_target, iter_=self.cldice_iter)
         return dc_ce + self.weight_cldice * cl_loss
 

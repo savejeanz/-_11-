@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
-"""按 TopCoW ROI 框裁剪 Dataset001 -> Dataset003_TopCoWROI（B组 ROI 裁剪训练用）。
+"""最小修复版 make_roi_dataset.py：仅修正 ROI 裁剪逻辑，其余输出逻辑与原脚本一致。
 
-ROI 元数据来源: TopCoW2024_Data_Release/roi_loc_labelsTr/topcow_{ct,mr}_<case>.txt，
-轴序判定逻辑与 eval_roi_metrics.py 保持一致（(x,y,z) / (z,y,x) 双尝试）。
-用 SimpleITK Extract 同时裁剪影像与标签，保留 spacing/direction/origin。
-
-用法:
-  python make_roi_dataset.py --nnunet-raw <nnUNet_raw目录> --roi-dir <roi_loc_labelsTr目录>
-  # 将 Dataset001_TopCoW 裁剪为 Dataset003_TopCoWROI，输出至 <nnunet-raw>/Dataset003_TopCoWROI
+原脚本 bug：
+  1) TopCoW cow_seg_labelsTr 发布的标签已是 ROI 裁剪尺寸（与 txt Size 一致），不是全图，
+     却用 lab.GetSize() 去匹配全图坐标的 loc/size -> 125/125 抛 ValueError；
+  2) roi_bbox 用 order=[0,1,2]（把 txt 的 x,y,z 当 z,y,x 先试）对 numpy 切片，轴序错位。
+修复（对应官方 README 与历史 Dataset003 实测）：
+  - txt 的 Size/Location 即 SimpleITK 的 (x,y,z) index/size；
+  - 影像为全图时用 sitk.Extract(img, size_xyz, loc_xyz) 裁剪；
+  - 标签若已是 ROI 尺寸（lab.GetSize() != img.GetSize() 且与 txt Size 一致）直接使用，
+    否则按同一 (index,size) 裁剪；裁剪后强制校验影像/标签网格一致。
 """
 import argparse
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -19,11 +22,9 @@ import SimpleITK as sitk
 
 
 def parse_args():
-    ap = argparse.ArgumentParser(description='按 TopCoW ROI 框裁剪 Dataset001 -> Dataset003_TopCoWROI')
-    ap.add_argument('--nnunet-raw', required=True, type=Path,
-                    help='nnUNet_raw 目录（须已含 Dataset001_TopCoW）')
-    ap.add_argument('--roi-dir', required=True, type=Path,
-                    help='TopCoW2024_Data_Release/roi_loc_labelsTr 目录')
+    ap = argparse.ArgumentParser(description='按 TopCoW ROI 框裁剪 Dataset001 -> Dataset003_TopCoWROI（最小修复版）')
+    ap.add_argument('--nnunet-raw', required=True, type=Path)
+    ap.add_argument('--roi-dir', required=True, type=Path)
     ap.add_argument('--src-id', default='001')
     ap.add_argument('--dst-id', default='003')
     return ap.parse_args()
@@ -57,25 +58,6 @@ def roi_txt_path(case: str) -> Path:
     raise FileNotFoundError(f'找不到 ROI 文件: {case}')
 
 
-def roi_bbox(case: str, img_shape):
-    """返回与影像形状匹配的 (z,y,x) 切片元组，逻辑同 eval_roi_metrics.py。"""
-    size, loc = parse_roi_txt(roi_txt_path(case))
-    shape = np.array(img_shape)
-    for order in ([0, 1, 2], [2, 1, 0]):
-        s, l = size[order], loc[order]
-        if np.all(s > 0) and np.all(l >= 0) and np.all(l + s <= shape):
-            return tuple(slice(int(l[i]), int(l[i] + s[i])) for i in range(3))
-    raise ValueError(f'ROI 框 {loc}/{size} 与影像形状 {shape} 不匹配: {case}')
-
-
-def extract_sitk(img: sitk.Image, bbox_zyx) -> sitk.Image:
-    """numpy (z,y,x) 切片 -> sitk Extract 的 (x,y,z) index/size。"""
-    sz, sy, sx = bbox_zyx
-    size = [sx.stop - sx.start, sy.stop - sy.start, sz.stop - sz.start]
-    index = [sx.start, sy.start, sz.start]
-    return sitk.Extract(img, size, index)
-
-
 def main():
     cases = sorted({p.name.replace('_0000.nii.gz', '') for p in (SRC / 'imagesTr').glob('*_0000.nii.gz')})
     print(f'共 {len(cases)} 例, 输出: {DST}')
@@ -86,20 +68,32 @@ def main():
     for case in cases:
         img = sitk.ReadImage(str(SRC / 'imagesTr' / f'{case}_0000.nii.gz'))
         lab = sitk.ReadImage(str(SRC / 'labelsTr' / f'{case}.nii.gz'))
-        bbox = roi_bbox(case, lab.GetSize()[::-1])  # sitk GetSize 是 (x,y,z)，转 (z,y,x)
-        img_c, lab_c = extract_sitk(img, bbox), extract_sitk(lab, bbox)
-        lab_arr = sitk.GetArrayFromImage(lab_c)
+        size_xyz, loc_xyz = parse_roi_txt(roi_txt_path(case))
+        sz, lc = size_xyz.tolist(), loc_xyz.tolist()
+
+        if lab.GetSize() == img.GetSize():
+            # 标签也是全图：与影像同坐标裁剪
+            lab_c = sitk.Extract(lab, sz, lc)
+        else:
+            # 标签本身已是 ROI 裁剪结果
+            assert list(lab.GetSize()) == sz, f'{case}: 标签尺寸 {lab.GetSize()} 与 ROI Size {sz} 不一致'
+            lab_c = lab
+
+        img_c = sitk.Extract(img, sz, lc)
+        assert img_c.GetSize() == lab_c.GetSize(), f'{case}: 裁剪后影像/标签尺寸不一致 {img_c.GetSize()} vs {lab_c.GetSize()}'
+        assert np.allclose(img_c.GetOrigin(), lab_c.GetOrigin(), atol=1e-3), f'{case}: origin 不一致 {img_c.GetOrigin()} vs {lab_c.GetOrigin()}'
+        assert np.allclose(img_c.GetDirection(), lab_c.GetDirection(), atol=1e-5), f'{case}: direction 不一致'
+
+        lab_u8 = sitk.Cast(lab_c > 0, sitk.sitkUInt8)
+        lab_arr = sitk.GetArrayFromImage(lab_u8)
         n_vessel = int((lab_arr > 0).sum())
         assert n_vessel > 0, f'{case} 裁剪后无血管体素'
         sitk.WriteImage(img_c, str(DST / 'imagesTr' / f'{case}_0000.nii.gz'))
-        sitk.WriteImage(lab_c, str(DST / 'labelsTr' / f'{case}.nii.gz'))
+        sitk.WriteImage(lab_u8, str(DST / 'labelsTr' / f'{case}.nii.gz'))
         rows.append({'case': case, 'roi_shape_zyx': 'x'.join(map(str, lab_arr.shape)), 'vessel_voxels': n_vessel})
         training.append({'image': f'./imagesTr/{case}_0000.nii.gz', 'label': f'./labelsTr/{case}.nii.gz'})
-        print(f'[{case}] ROI={lab_arr.shape} vessel={n_vessel}')
 
-    # dataset.json 沿用 Dataset001 配置，仅改名称与 training 列表
     ds_json = (SRC / 'dataset.json').read_text()
-    import json
     meta = json.loads(ds_json)
     meta['name'] = DST.name
     meta['description'] += ' (ROI-cropped)'

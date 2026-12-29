@@ -83,7 +83,6 @@ pydicom==3.0.2
 Pygments==2.21.0
 pyparsing==3.3.3
 python-dateutil==4.0.0
-python-docx==1.2.0
 python-gdcm==3.2.6
 PyYAML==6.0.3
 requests==2.34.2

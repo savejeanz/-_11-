@@ -1,7 +1,7 @@
 #!/bin/bash
 # nnUNetv2_predict shim：绕过 nnUNet 入口脚本 shebang 失效问题
-# 用 ${NNUNET_PYTHON:-python3} 调用，需已安装 nnunetv2（见 requirements.txt）
-exec ${NNUNET_PYTHON:-python3} -c "
+# 优先使用 PY / NNUNET_PYTHON（与 run_inference.sh 一致）
+exec ${PY:-${NNUNET_PYTHON:-python3}} -c "
 import sys
 sys.argv = ['nnUNetv2_predict'] + sys.argv[1:]
 from nnunetv2.inference.predict_from_raw_data import predict_entry_point

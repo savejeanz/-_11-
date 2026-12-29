@@ -1,0 +1,327 @@
+[
+  {
+    "case": "TOPCOW_005",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_005.nii.gz"
+  },
+  {
+    "case": "TOPCOW_014",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_014.nii.gz"
+  },
+  {
+    "case": "TOPCOW_017",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_017.nii.gz"
+  },
+  {
+    "case": "TOPCOW_020",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_020.nii.gz"
+  },
+  {
+    "case": "TOPCOW_025",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_025.nii.gz"
+  },
+  {
+    "case": "TOPCOW_026",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_026.nii.gz"
+  },
+  {
+    "case": "TOPCOW_034",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_034.nii.gz"
+  },
+  {
+    "case": "TOPCOW_040",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_040.nii.gz"
+  },
+  {
+    "case": "TOPCOW_041",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_041.nii.gz"
+  },
+  {
+    "case": "TOPCOW_046",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_046.nii.gz"
+  },
+  {
+    "case": "TOPCOW_048",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_048.nii.gz"
+  },
+  {
+    "case": "TOPCOW_049",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_049.nii.gz"
+  },
+  {
+    "case": "TOPCOW_050",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_050.nii.gz"
+  },
+  {
+    "case": "TOPCOW_055",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_055.nii.gz"
+  },
+  {
+    "case": "TOPCOW_069",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_069.nii.gz"
+  },
+  {
+    "case": "TOPCOW_070",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_070.nii.gz"
+  },
+  {
+    "case": "TOPCOW_075",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_075.nii.gz"
+  },
+  {
+    "case": "TOPCOW_131",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_131.nii.gz"
+  },
+  {
+    "case": "TOPCOW_133",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_133.nii.gz"
+  },
+  {
+    "case": "TOPCOW_134",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_134.nii.gz"
+  },
+  {
+    "case": "TOPCOW_136",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_136.nii.gz"
+  },
+  {
+    "case": "TOPCOW_137",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_137.nii.gz"
+  },
+  {
+    "case": "TOPCOW_147",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_147.nii.gz"
+  },
+  {
+    "case": "TOPCOW_152",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_152.nii.gz"
+  },
+  {
+    "case": "TOPCOW_165",
+    "dataset": "TopCoW",
+    "roi_image": "data/mra_roi/TopCoW/TOPCOW_165.nii.gz"
+  },
+  {
+    "case": "EXT_LA_00",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_00.nii.gz"
+  },
+  {
+    "case": "EXT_LA_01",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_01.nii.gz"
+  },
+  {
+    "case": "EXT_LA_02",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_02.nii.gz"
+  },
+  {
+    "case": "EXT_LA_03",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_03.nii.gz"
+  },
+  {
+    "case": "EXT_LA_04",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_04.nii.gz"
+  },
+  {
+    "case": "EXT_LA_05",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_05.nii.gz"
+  },
+  {
+    "case": "EXT_LA_06",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_06.nii.gz"
+  },
+  {
+    "case": "EXT_LA_07",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_07.nii.gz"
+  },
+  {
+    "case": "EXT_LA_08",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_08.nii.gz"
+  },
+  {
+    "case": "EXT_LA_09",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_09.nii.gz"
+  },
+  {
+    "case": "EXT_LA_10",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_10.nii.gz"
+  },
+  {
+    "case": "EXT_LA_11",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_11.nii.gz"
+  },
+  {
+    "case": "EXT_LA_12",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_12.nii.gz"
+  },
+  {
+    "case": "EXT_LA_13",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_13.nii.gz"
+  },
+  {
+    "case": "EXT_LA_14",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_14.nii.gz"
+  },
+  {
+    "case": "EXT_LA_15",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_15.nii.gz"
+  },
+  {
+    "case": "EXT_LA_16",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_16.nii.gz"
+  },
+  {
+    "case": "EXT_LA_17",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_17.nii.gz"
+  },
+  {
+    "case": "EXT_LA_18",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_18.nii.gz"
+  },
+  {
+    "case": "EXT_LA_19",
+    "dataset": "LA",
+    "roi_image": "data/mra_roi/LA/EXT_LA_19.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_00",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_00.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_01",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_01.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_02",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_02.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_03",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_03.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_04",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_04.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_05",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_05.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_06",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_06.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_07",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_07.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_08",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_08.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_09",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_09.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_10",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_10.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_11",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_11.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_12",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_12.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_13",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_13.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_14",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_14.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_15",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_15.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_16",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_16.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_17",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_17.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_18",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_18.nii.gz"
+  },
+  {
+    "case": "EXT_IXI_19",
+    "dataset": "IXI",
+    "roi_image": "data/mra_roi/IXI/EXT_IXI_19.nii.gz"
+  }
+]

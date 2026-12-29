@@ -3,8 +3,7 @@
 
 方法：成对差值 diff = 对比组 - 参照组，有放回重采样 diff 均值 10000 次，
 取 2.5%/97.5% 分位数为 95% CI，同时给出配对 Wilcoxon 符号秩检验 p 值。
-数据口径直接复用 final_four_groups_report.py 的 GROUPS / SETS / load_all()，
-因此每组、每例、每指标的取值与 results/four_groups_final_summary.csv 完全一致。
+数据口径与评测 CSV（results/csv/sec_*.csv、thin_*.csv、thin10_*.csv）一致。
 
 指标（与最终报告一致）：dice、hd95_mm、beta0_err、cldice_thin08、cldice_thin10、dice_thin08。
 数据集：TopCoW(25)、LA(20)、IXI(20)、总(65)。
@@ -18,13 +17,81 @@
 """
 from itertools import combinations
 import csv
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import wilcoxon
 
-import final_four_groups_report as report
+PKG = Path(__file__).resolve().parent.parent
+CSV_IN = PKG / 'results' / 'csv'
+OUT_DIR = PKG / 'results'
 
-OUT_DIR = report.PKG / 'results'
+SET_LIST = ['TopCoW', 'LA', 'IXI']
+
+
+def _group_spec(tag):
+    return {
+        'sec':    {s: f'sec_{tag}_{s}.csv' for s in SET_LIST},
+        'thin':   {s: f'thin_{tag}_{s}.csv' for s in SET_LIST},
+        'thin10': {s: f'thin10_{tag}_{s}.csv' for s in SET_LIST},
+    }
+
+
+GROUPS_SPEC = {
+    'A_基线': _group_spec('A'),
+    'B_Warmup09': _group_spec('B'),
+    'C_基线+后处理': _group_spec('C'),
+    'D_Warmup09+后处理': _group_spec('D'),
+}
+
+
+def read_sec(path):
+    out = {}
+    for r in csv.DictReader(open(path)):
+        try:
+            hd = float(r['hd95_mm'])
+        except (ValueError, KeyError):
+            hd = np.nan
+        if np.isinf(hd):
+            hd = np.nan
+        try:
+            b0 = int(r['beta0_err'])
+        except (ValueError, KeyError):
+            b0 = np.nan
+        out[r['case']] = (float(r['dice']), hd, b0)
+    return out
+
+
+def read_thin(path):
+    cl, dth = {}, {}
+    for r in csv.DictReader(open(path)):
+        v = r.get('cldice_thin_global', '')
+        if v not in ('', None):
+            cl[r['case']] = float(v)
+        v2 = r.get('dice_thin_global', '')
+        if v2 not in ('', None):
+            dth[r['case']] = float(v2)
+    return cl, dth
+
+
+def load_all():
+    data = {}
+    for g, spec in GROUPS_SPEC.items():
+        data[g] = {}
+        for s in SET_LIST:
+            sec = read_sec(CSV_IN / spec['sec'][s])
+            thin, dthin = read_thin(CSV_IN / spec['thin'][s])
+            thin10, dthin10 = read_thin(CSV_IN / spec['thin10'][s])
+            data[g][s] = {
+                'dice': {c: v[0] for c, v in sec.items()},
+                'hd95': {c: v[1] for c, v in sec.items()},
+                'beta0': {c: v[2] for c, v in sec.items()},
+                'thin': thin,
+                'dthin': dthin,
+                'thin10': thin10,
+                'dthin10': dthin10,
+            }
+    return data
 
 N_BOOT = 10000
 SEED = 20261126
@@ -36,8 +103,8 @@ METRICS = (
     ('cldice_thin10', 'thin10'),
     ('dice_thin08', 'dthin'),
 )
-SETS = report.SETS + ['总(65)']
-GROUPS = list(report.GROUPS)
+SETS = SET_LIST + ['总(65)']
+GROUPS = list(GROUPS_SPEC)
 REF = 'A_基线'
 CONTRASTS = [(g, REF) for g in GROUPS if g != REF] + [
     (g1, g0) for g0, g1 in combinations(GROUPS, 2) if g0 != REF
@@ -45,7 +112,7 @@ CONTRASTS = [(g, REF) for g in GROUPS if g != REF] + [
 
 
 def pooled(data, g, s, key):
-    sets_ = report.SETS if s == '总(65)' else [s]
+    sets_ = SET_LIST if s == '总(65)' else [s]
     return {c: v for ss in sets_ for c, v in data[g][ss][key].items()}
 
 
@@ -60,7 +127,7 @@ def bootstrap_ci(diff, rng):
 
 def main():
     rng = np.random.default_rng(SEED)
-    data = report.load_all()
+    data = load_all()
     summary, details = [], []
 
     for g, ref in CONTRASTS:
@@ -93,7 +160,7 @@ def main():
                 else:
                     explain = f'95%CI 含 0，{g} 与 {ref} 差异无统计学意义（α=0.05）'
 
-                spec_g, spec_r = report.GROUPS[g], report.GROUPS[ref]
+                spec_g, spec_r = GROUPS_SPEC[g], GROUPS_SPEC[ref]
                 row = {
                     '对比类型': kind, '数据集': s, '对比组': g, '参照组': ref, '指标': label,
                     'n_对比组': len(vg), 'n_参照组': len(vr), 'n_匹配': n,
